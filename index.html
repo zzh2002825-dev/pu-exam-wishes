@@ -20,19 +20,16 @@ h1{position:absolute;bottom:9vh;left:0;right:0}
 </style>
 <script type="importmap">{"imports":{"three":"./three/build/three.module.js"}}</script>
 </head><body><main><div><div class="eyebrow">致蒲先生</div><h1>27年辛苦了，一定成硕</h1></div></main>
-<audio id="player" loop preload="none"></audio>
+<audio id="player" loop autoplay playsinline preload="auto" src="/love-lilla-tree/assets/music.mp3?v=3"></audio>
 <script>
 const player=document.getElementById('player');
 function playPerfect(){
   if(player.src && player.paused) player.play().catch(()=>{});
 }
-fetch('./perfect.mp3',{method:'HEAD'}).then(r=>{
-  if(!r.ok || r.headers.get('content-type')?.includes('html')) return;
-  player.src='./perfect.mp3';
-  document.addEventListener('pointerup',playPerfect);
-  document.addEventListener('WeixinJSBridgeReady',playPerfect);
-  playPerfect();
-}).catch(()=>{});
+for(const event of ['WeixinJSBridgeReady','pointerup','touchend','click']){
+  document.addEventListener(event,playPerfect);
+}
+playPerfect();
 </script>
 <script type="module">
 import * as THREE from 'three';
